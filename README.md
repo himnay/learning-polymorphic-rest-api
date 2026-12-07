@@ -9,7 +9,8 @@ discriminator.
 
 ---
 
-## <span style="color:hsl(67,80%,50%)">Table of contents</span>
+<a id="table-of-contents"></a>
+## <span style="color:hsl(67,80%,50%)"><a name="h-00-table-of-contents"><img src="images/icons/heading/README/00-table-of-contents.svg" height="36" align="middle" alt="Table of contents"></a></span>
 
 1. 💡 [The problem](#1-the-problem)
 2. 🔹 [Jackson polymorphism toolbox](#2-jackson-polymorphism-toolbox)
@@ -24,7 +25,7 @@ discriminator.
 ---
 
 <a id="1-the-problem"></a>
-## <span style="color:hsl(204,80%,58%)">1. 💡 The problem</span>
+## <span style="color:hsl(204,80%,58%)">1. 💡 <a name="h-01-the-problem"><img src="images/icons/heading/README/01-the-problem.svg" height="36" align="middle" alt="The problem"></a></span>
 
 A `POST /payments` endpoint must accept several payment methods with different required
 fields. Three naive designs all hurt:
@@ -54,7 +55,7 @@ flowchart LR
 ```
 
 <a id="2-jackson-polymorphism-toolbox"></a>
-## <span style="color:hsl(342,80%,58%)">2. 🔹 Jackson polymorphism toolbox</span>
+## <span style="color:hsl(342,80%,58%)">2. 🔹 <a name="h-02-jackson-polymorphism-toolbox"><img src="images/icons/heading/README/02-jackson-polymorphism-toolbox.svg" height="36" align="middle" alt="Jackson polymorphism toolbox"></a></span>
 
 | Annotation                                                                                                  | Role                                                                                   |
 |-------------------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------|
@@ -87,7 +88,7 @@ Responses go polymorphic the same way — the discriminator is serialized back, 
 can dispatch without sniffing fields.
 
 <a id="3-design-chosen-for-this-repo"></a>
-## <span style="color:hsl(119,80%,58%)">3. 🏗️ Design chosen for this repo</span>
+## <span style="color:hsl(119,80%,58%)">3. 🏗️ <a name="h-03-design-chosen-for-this-repo"><img src="images/icons/heading/README/03-design-chosen-for-this-repo.svg" height="36" align="middle" alt="Design chosen for this repo"></a></span>
 
 <ul>
 
@@ -100,7 +101,7 @@ can dispatch without sniffing fields.
 </ul>
 
 <a id="4-openapi-oneof--discriminator"></a>
-## <span style="color:hsl(257,80%,58%)">4. 🌐 OpenAPI: oneOf + discriminator</span>
+## <span style="color:hsl(257,80%,58%)">4. 🌐 <a name="h-04-openapi-oneof-discriminator"><img src="images/icons/heading/README/04-openapi-oneof-discriminator.svg" height="36" align="middle" alt="OpenAPI: oneOf + discriminator"></a></span>
 
 Polymorphism is contract-first representable. springdoc turns the Jackson annotations into a
 `oneOf` request body over the three subtypes, and each subtype schema extends `PaymentRequest`
@@ -142,7 +143,7 @@ Generated clients (openapi-generator) then produce proper subtype hierarchies in
 [`Object`][Object].
 
 <a id="5-validation--error-shape"></a>
-## <span style="color:hsl(34,80%,58%)">5. ⚠️ Validation & error shape</span>
+## <span style="color:hsl(34,80%,58%)">5. ⚠️ <a name="h-05-validation-error-shape"><img src="images/icons/heading/README/05-validation-error-shape.svg" height="36" align="middle" alt="Validation &amp; error shape"></a></span>
 
 <ul>
 
@@ -153,7 +154,7 @@ Generated clients (openapi-generator) then produce proper subtype hierarchies in
 </ul>
 
 <a id="6-security-note-why-never-enable-default-typing"></a>
-## <span style="color:hsl(172,80%,58%)">6. 🔐 Security note: why never enable default typing</span>
+## <span style="color:hsl(172,80%,58%)">6. 🔐 <a name="h-06-security-note-why-never-enable-default-typing"><img src="images/icons/heading/README/06-security-note-why-never-enable-default-typing.svg" height="36" align="middle" alt="Security note: why never enable default typing"></a></span>
 
 Jackson 2's `enableDefaultTyping()` and [`@JsonTypeInfo(use = Id.CLASS)`][JsonTypeInfo] deserialize
 attacker-supplied class names — the root of a long CVE family (gadget-chain RCE). Jackson 3, which
@@ -169,7 +170,7 @@ works with a type validator. Rules this repo follows:
 </ul>
 
 <a id="7-module-layout"></a>
-## <span style="color:hsl(309,80%,58%)">7. 🏗️ Module layout</span>
+## <span style="color:hsl(309,80%,58%)">7. 🏗️ <a name="h-07-module-layout"><img src="images/icons/heading/README/07-module-layout.svg" height="36" align="middle" alt="Module layout"></a></span>
 
 ```
 learning-polymorphic-rest-api/
@@ -200,7 +201,7 @@ learning-polymorphic-rest-api/
 Roadmap (remaining): generated TypeScript client demo from the springdoc contract.
 
 <a id="8-running--testing"></a>
-## <span style="color:hsl(87,80%,58%)">8. 🧪 Running & testing</span>
+## <span style="color:hsl(87,80%,58%)">8. 🧪 <a name="h-08-running-testing"><img src="images/icons/heading/README/08-running-testing.svg" height="36" align="middle" alt="Running &amp; testing"></a></span>
 
 ```bash
 # run all tests (unit + integration)
@@ -237,7 +238,7 @@ Swagger UI with the generated oneOf + discriminator contract: <http://localhost:
 (raw spec at `/v3/api-docs`).
 
 <a id="9-further-reading"></a>
-## <span style="color:hsl(224,80%,58%)">9. 📚 Further reading</span>
+## <span style="color:hsl(224,80%,58%)">9. 📚 <a name="h-09-further-reading"><img src="images/icons/heading/README/09-further-reading.svg" height="36" align="middle" alt="Further reading"></a></span>
 
 <ul>
 
