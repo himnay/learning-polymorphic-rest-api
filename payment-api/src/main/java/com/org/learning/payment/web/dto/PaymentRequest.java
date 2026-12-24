@@ -15,8 +15,8 @@ import java.math.BigDecimal;
  * names mapped through an explicit {@link JsonSubTypes} allow-list — never class names
  * ({@code Id.CLASS} is a gadget-chain RCE vector on internet-facing DTOs).
  *
- * <p>The sealed interface makes the compiler prove that the {@code @JsonSubTypes} list and the
- * business {@code switch} in {@code PaymentService} cover the same set of subtypes.
+ * <p>The interface is sealed, so the compiler checks that the {@code switch} in {@code PaymentService}
+ * covers every subtype. It can't check the {@code @JsonSubTypes} list; {@code PaymentControllerIntegrationTest} does.
  *
  * <p>{@code @Schema} puts the same names into the OpenAPI discriminator mapping. Without it the
  * contract has no mapping, and OpenAPI then assumes the discriminator values are the schema names

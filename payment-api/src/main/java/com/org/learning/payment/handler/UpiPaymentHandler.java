@@ -19,7 +19,7 @@ public class UpiPaymentHandler implements PaymentHandler<UpiPaymentRequest> {
 
     @Override
     public PaymentResponse handle(UpiPaymentRequest request) {
-        log.info("Sending UPI collect request of {} to {}", request.amount(), request.vpa());
+        log.info("Sending UPI collect request of {}", request.amount());
         return new PaymentResponse(UUID.randomUUID(), request.type(), request.amount(), "COLLECT_REQUESTED");
     }
 }

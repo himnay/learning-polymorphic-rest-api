@@ -19,7 +19,8 @@ public class NetBankingPaymentHandler implements PaymentHandler<NetBankingPaymen
 
     @Override
     public PaymentResponse handle(NetBankingPaymentRequest request) {
-        log.info("Initiating net-banking redirect of {} via bank {}", request.amount(), request.bankCode());
+        // not the bank code: any text is accepted there, even a card number or a line break
+        log.info("Initiating net-banking redirect of {}", request.amount());
         return new PaymentResponse(UUID.randomUUID(), request.type(), request.amount(), "REDIRECT_INITIATED");
     }
 }

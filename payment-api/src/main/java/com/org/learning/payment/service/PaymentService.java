@@ -19,8 +19,7 @@ import java.util.concurrent.ConcurrentHashMap;
  * Dispatches each concrete payment shape to its {@link PaymentHandler} strategy.
  *
  * <p>The {@code switch} has no {@code default} arm on purpose: {@link PaymentRequest} is
- * sealed, so adding a fourth subtype breaks compilation here until it is handled — the
- * runtime {@code @JsonSubTypes} allow-list and the compile-time dispatch can never drift.
+ * sealed, so adding a fourth subtype breaks compilation here until it is handled.
  */
 @Service
 @RequiredArgsConstructor
@@ -29,7 +28,7 @@ public class PaymentService {
     private final List<PaymentHandler<? extends PaymentRequest>> handlers;
     private final Map<UUID, PaymentResponse> store = new ConcurrentHashMap<>();
 
-    /** Creates. */
+    /** Processes the payment and remembers the result, in memory only. */
     public PaymentResponse create(PaymentRequest request) {
         var response = switch (request) {
             case CardPaymentRequest card -> handlerFor(card).handle(card);
@@ -40,7 +39,7 @@ public class PaymentService {
         return response;
     }
 
-    /** Returns the get. */
+    /** Returns an earlier payment, or throws {@link PaymentNotFoundException}. */
     public PaymentResponse get(UUID id) {
         var response = store.get(id);
         if (response == null) {

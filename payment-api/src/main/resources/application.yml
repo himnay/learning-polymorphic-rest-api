@@ -2,16 +2,20 @@ server:
   port: 8080
 
 spring:
-  config:
-    activate:
-      on-profile: local
   application:
     name: payment-api
   threads:
     virtual:
       enabled: true
+  mvc:
+    problemdetails:
+      # Spring's own errors (wrong method, id that isn't a UUID, ...) in the same format as ours
+      enabled: true
+    # devtools switches this on, and it would log rejected values, such as a mistyped card number
+    log-resolved-exception: false
 
 springdoc:
+  default-produces-media-type: application/json
   swagger-ui:
     # group schemas by tag and show the oneOf/discriminator contract expanded
     default-model-expand-depth: 3
@@ -25,9 +29,6 @@ management:
     web:
       exposure:
         include: health,info,metrics
-  endpoint:
-    health:
-      show-details: always
   metrics:
     tags:
       application: ${spring.application.name}
@@ -37,50 +38,32 @@ info:
     name: ${spring.application.name}
     description: Polymorphic payment endpoint — one POST, many concrete shapes
     version: 0.0.1-SNAPSHOT
+
+---
+spring:
+  config:
+    activate:
+      on-profile: local
+
+management:
+  endpoint:
+    health:
+      show-details: always
 
 logging:
   level:
     com.org.learning: DEBUG
 
 ---
-server:
-  port: 8080
-
 spring:
   config:
     activate:
       on-profile: prod
-  application:
-    name: payment-api
-  threads:
-    virtual:
-      enabled: true
-
-springdoc:
-  swagger-ui:
-    default-model-expand-depth: 3
 
 management:
-  info:
-    env:
-      # the info.* keys below only reach /actuator/info with this on (off by default since Boot 2.6)
-      enabled: true
-  endpoints:
-    web:
-      exposure:
-        include: health,info,metrics
   endpoint:
     health:
       show-details: never
-  metrics:
-    tags:
-      application: ${spring.application.name}
-
-info:
-  app:
-    name: ${spring.application.name}
-    description: Polymorphic payment endpoint — one POST, many concrete shapes
-    version: 0.0.1-SNAPSHOT
 
 logging:
   level:

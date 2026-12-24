@@ -9,8 +9,8 @@ import java.math.BigDecimal;
 
 /** UPI payment — discriminator value {@code UPI}. */
 public record UpiPaymentRequest(
-        String type,
+        @Pattern(regexp = "^UPI$", message = "must be UPI") String type,
         @NotNull @Positive BigDecimal amount,
-        @NotBlank @Pattern(regexp = ".+@.+", message = "must be a valid VPA like user@bank") String vpa)
+        @NotBlank @Pattern(regexp = "^[^@\\s]+@[^@\\s]+$", message = "must be a valid VPA like user@bank") String vpa)
         implements PaymentRequest {
 }
