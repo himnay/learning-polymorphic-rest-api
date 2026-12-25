@@ -1,0 +1,9 @@
+flowchart LR
+    B[JSON] --> J{type?}
+    J -->|CARD| C[CardPaymentRequest]
+    J -->|UPI| U[UpiPaymentRequest]
+    J -->|NET_BANKING| N[NetBankingPaymentRequest]
+    J -->|missing or unknown| E[400]
+    C & U & N --> V{valid?}
+    V -->|no| E
+    V -->|yes| S[PaymentService]

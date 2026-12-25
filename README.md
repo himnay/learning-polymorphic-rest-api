@@ -42,17 +42,7 @@ Keep one endpoint and one class per payment type. A field in the JSON, the **dis
 
 The server reads `type` first, creates the matching object, and then checks only the rules of that class:
 
-```mermaid
-flowchart LR
-    B[JSON] --> J{type?}
-    J -->|CARD| C[CardPaymentRequest]
-    J -->|UPI| U[UpiPaymentRequest]
-    J -->|NET_BANKING| N[NetBankingPaymentRequest]
-    J -->|missing or unknown| E[400]
-    C & U & N --> V{valid?}
-    V -->|no| E
-    V -->|yes| S[PaymentService]
-```
+<img src="images/diagrams/readme-01-the-idea-let-the-request-say-what-it-is.jpg" width="1000" alt="The idea: let the request say what it is">
 
 After that, the code never has to ask which fields are filled. A `CardPaymentRequest` always has a valid card number.
 
